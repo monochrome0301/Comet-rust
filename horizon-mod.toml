@@ -12,3 +12,14 @@ game = "26.4.1"
 horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 world_control = true
+
+# Hitboxes: widen the mob box `pick_mob_within` ray-tests, so crosshair picks and attacks use it.
+[[native.mixin]]
+id = "hitbox_bounds"
+target = "horizon_client::game::pick_entity::pick_mob_within"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "m.bounds()"
+require = 1
+ordinal = 0
+helper = "src/mixins/hitbox_bounds.rs"
+bindings = [{ name = "value", ty = "horizon_core::geometry::Aabb", value = "$value" }]

@@ -849,6 +849,8 @@ mod tests {
         menu.selected = Some("zoom");
         assert_eq!(selected(&menu, &registry).map(Module::id), Some("zoom"));
         menu.category = Category::Combat;
+        assert_eq!(selected(&menu, &registry).map(Module::id), Some("auto_totem"));
+        menu.category = Category::Player;
         assert!(selected(&menu, &registry).is_none());
     }
 
