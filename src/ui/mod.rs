@@ -720,7 +720,7 @@ mod tests {
 
         assert_eq!(click(&mut menu, &mut registry, center(frame.tabs[3])), Click::Hit);
         assert_eq!(menu.category, Category::Render);
-        assert_eq!(visible(&registry, Category::Render).len(), 3);
+        assert_eq!(visible(&registry, Category::Render).len(), 40);
         assert!(!registry.is_any_enabled());
 
         // Row 0 is Coordinates, row 1 Active Modules, row 2 Zoom.

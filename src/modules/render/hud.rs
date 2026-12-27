@@ -10,8 +10,8 @@ pub const ACTIVE_MODULE: &str = "active_modules";
 pub const CORNERS: [&str; 4] = ["top_left", "top_right", "bottom_left", "bottom_right"];
 
 /// Translucent black panel and white text, as the official overlays draw.
-pub const BACKGROUND: u32 = 0x7800_0000;
-pub const INK: u32 = 0xFFFF_FFFF;
+pub const BACKGROUND: u32 = 0x78000000;
+pub const INK: u32 = 0xFFFFFFFF;
 pub const LINE: f32 = 10.0;
 pub const PADDING: f32 = 2.0;
 
