@@ -2182,8 +2182,13 @@ fn movement_tick(host: &mut dyn ClientHost, state: &mut State) {
     let in_water = entity.is_in_water(host).unwrap_or(false);
     let under_water = entity.is_under_water(host).unwrap_or(false);
     let in_lava = entity.is_in_lava(host).unwrap_or(false);
-    let horizontal_collision = entity.horizontal_collision(host).unwrap_or(false);
-    let vertical_collision = entity.vertical_collision(host).unwrap_or(false);
+    // Entity.horizontal_collision/vertical_collision are server-only; the local player's
+    // prediction flags are the both-sides read.
+    let collisions = host
+        .local_player()
+        .and_then(|player| player.collision_flags(host));
+    let horizontal_collision = collisions.is_some_and(|flags| flags.horizontal);
+    let vertical_collision = collisions.is_some_and(|flags| flags.vertical);
     let key_forward = mapping_down(host, "key.forward");
     let key_back = mapping_down(host, "key.back");
     let key_left = mapping_down(host, "key.left");
@@ -3695,11 +3700,12 @@ impl Hooks for Comet {
                 && let Some(local) = local_context(host)
             {
                 let id = block_id(host, local.level, block_pos(local.pos)).unwrap_or_default();
+                let horizontal_collision = host
+                    .local_player()
+                    .and_then(|player| player.collision_flags(host))
+                    .is_some_and(|flags| flags.horizontal);
                 if movement::fast_climb::is_climbing(
-                    local
-                        .entity
-                        .horizontal_collision(host)
-                        .unwrap_or(false),
+                    horizontal_collision,
                     mapping_down(host, "key.jump"),
                     movement::is_climbable_id(&id),
                     movement::is_powder_snow(&id),
